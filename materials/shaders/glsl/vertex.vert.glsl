@@ -11,9 +11,6 @@ void main()
 	vec3 vpos = pl_vposition;
 #endif
 
-	gl_ClipDistance[0] = dot(vec4(vpos, 1.0), pl_clipplane);
-	gl_Position = (pl_proj * pl_view * pl_model) * vec4(vpos, 1.0);
-
 	vsShared.position = vec3(pl_model * vec4(vpos, 1.0));
 
 	mat4 modelView = pl_view * pl_model;
@@ -49,4 +46,7 @@ void main()
 	io_specularLighting = specular_lighting( v, lighting.dir, N );
 	io_rimLighting = rim_lighting( v, lighting.dir, N );
 #endif
+
+	gl_Position = (pl_proj * pl_view * pl_model) * vec4(vpos, 1.0);
+	gl_ClipDistance[0] = dot(pl_clipplane, gl_Position);
 }
