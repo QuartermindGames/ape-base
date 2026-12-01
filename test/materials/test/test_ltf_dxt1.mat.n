@@ -7,7 +7,7 @@ object material
 			string shaderProgram base_lighting
 			object shaderParameters
 			{
-				string diffuseMap materials/test/test_ltf.ltf
+				string diffuseMap materials/test/test_ltf_dxt1.ltf
 			}
 		}
 	}
