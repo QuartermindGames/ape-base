@@ -48,5 +48,5 @@ void main()
 #endif
 
 	gl_Position = (pl_proj * pl_view * pl_model) * vec4(vpos, 1.0);
-	gl_ClipDistance[0] = dot(pl_clipplane, gl_Position);
+	gl_ClipDistance[0] = dot(vec4(vsShared.position, 1.0), pl_clipplane);
 }
